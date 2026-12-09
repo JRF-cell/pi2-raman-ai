@@ -1,0 +1,7 @@
+material,entry,computed_strong_modes,typical_measured_modes
+graphene,mc_577,"[np.float64(1442.9), np.float64(1443.4)]",[1582]
+h-BN,mc_1,"[np.float64(1356.1), np.float64(1356.4)]",[1366]
+MoS2,mc_2192,"[np.float64(277.4), np.float64(361.2), np.float64(365.8), np.float64(396.5)]","[385, 405]"
+WS2,mc_1348,"[np.float64(339.6), np.float64(339.8), np.float64(402.7)]","[356, 418]"
+MoSe2,mc_168,"[np.float64(233.3), np.float64(274.5), np.float64(274.6)]","[242, 287]"
+WSe2,mc_291,"[np.float64(235.7), np.float64(235.8), np.float64(238.7)]",[250]

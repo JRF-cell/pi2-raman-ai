@@ -1,0 +1,70 @@
+{
+  "theoretical_cv": [
+    {
+      "model": "svm_rbf",
+      "macro_f1": 0.33316801823070674,
+      "accuracy": 0.5344827586206896,
+      "macro_f1_targets_only": 0.27766679012201956
+    },
+    {
+      "model": "knn",
+      "macro_f1": 0.3134548974468748,
+      "accuracy": 0.5396551724137931,
+      "macro_f1_targets_only": 0.2522121002027405
+    },
+    {
+      "model": "random_forest",
+      "macro_f1": 0.21790632885392672,
+      "accuracy": 0.5594827586206896,
+      "macro_f1_targets_only": 0.13689882236605536
+    },
+    {
+      "model": "majority",
+      "macro_f1": 0.0974025974025974,
+      "accuracy": 0.5172413793103449,
+      "macro_f1_targets_only": 0.0
+    }
+  ],
+  "transfer": [
+    {
+      "model": "majority",
+      "n_spectra": 553,
+      "groups": 2,
+      "pred_MoS2": 0.0,
+      "pred_family_TMD": 0.0,
+      "most_common_prediction": "other"
+    },
+    {
+      "model": "knn",
+      "n_spectra": 553,
+      "groups": 2,
+      "pred_MoS2": 0.6962025316455697,
+      "pred_family_TMD": 0.6962025316455697,
+      "most_common_prediction": "MoS2"
+    },
+    {
+      "model": "svm_rbf",
+      "n_spectra": 553,
+      "groups": 2,
+      "pred_MoS2": 0.19891500904159132,
+      "pred_family_TMD": 0.19891500904159132,
+      "most_common_prediction": "other"
+    },
+    {
+      "model": "random_forest",
+      "n_spectra": 553,
+      "groups": 2,
+      "pred_MoS2": 0.0,
+      "pred_family_TMD": 0.0,
+      "most_common_prediction": "other"
+    }
+  ],
+  "library": {
+    "n_queries": 60,
+    "top1_MoS2": 0.0,
+    "top5_MoS2": 0.0,
+    "library_size": 3501
+  },
+  "seed": 0,
+  "runtime_s": 39.3
+}

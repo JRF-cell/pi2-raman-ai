@@ -1,0 +1,9 @@
+label,stream,groups,spectra
+MoS2,experimental,2,553
+MoS2,theoretical,2,2
+MoSe2,theoretical,2,2
+WS2,theoretical,2,2
+WSe2,theoretical,2,2
+graphene,theoretical,3,3
+h-BN,theoretical,3,3
+other,theoretical,3487,3487

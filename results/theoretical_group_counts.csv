@@ -1,0 +1,8 @@
+label,groups,spectra
+MoS2,2,80
+MoSe2,2,80
+WS2,2,80
+WSe2,2,80
+graphene,3,120
+h-BN,3,120
+other,300,600

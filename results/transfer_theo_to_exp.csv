@@ -1,0 +1,5 @@
+model,n_spectra,groups,pred_MoS2,pred_family_TMD,most_common_prediction
+majority,553,2,0.0,0.0,other
+knn,553,2,0.6962025316455697,0.6962025316455697,MoS2
+svm_rbf,553,2,0.19891500904159132,0.19891500904159132,other
+random_forest,553,2,0.0,0.0,other

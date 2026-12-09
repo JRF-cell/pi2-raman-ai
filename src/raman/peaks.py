@@ -22,7 +22,7 @@ class Peak:
         return asdict(self)
 
 
-def detect_peaks(x, y, prominence: float = 0.03, min_distance_cm: float = 5.0, max_peaks: int = 15):
+def detect_peaks(x, y, prominence: float = 0.03, min_distance_cm: float = 8.0, max_peaks: int = 15):
     """Find peaks on a (preferably baseline-corrected, normalised) spectrum.
 
     prominence is relative to the maximum intensity.

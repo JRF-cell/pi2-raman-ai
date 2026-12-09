@@ -157,7 +157,11 @@ def preprocess(shift, intensity, cfg: PreprocessConfig | None = None) -> Process
     """Full chain: validate -> baseline -> smooth -> clip negatives -> resample -> normalise."""
     cfg = cfg or PreprocessConfig()
     x, y = validate(shift, intensity)
-    base = baseline_als(y, cfg.als_lam, cfg.als_p) if cfg.baseline else None
+    # ALS stiffness depends on the number of points per cm^-1: scale lam so the
+    # baseline behaves the same for a 0.3 cm^-1 or a 2 cm^-1 grid (lam ~ step^-4).
+    step = float(np.median(np.diff(x)))
+    lam = cfg.als_lam * (2.0 / step) ** 4 if step > 0 else cfg.als_lam
+    base = baseline_als(y, lam, cfg.als_p) if cfg.baseline else None
     yc = y - base if base is not None else y.copy()
     yc = smooth(yc, cfg.smooth_window, cfg.smooth_poly)
     yc = np.clip(yc, 0, None)
