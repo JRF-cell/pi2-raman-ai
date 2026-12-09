@@ -5,3 +5,5 @@ scikit-learn>=1.4
 matplotlib>=3.8
 pytest>=7
 streamlit>=1.30   # web demonstrator (app/)
+torch  # optional: 1D CNN (scripts/run_experiments.py --cnn)
+openpyxl  # xlsx figure data (Zenodo 22819683)

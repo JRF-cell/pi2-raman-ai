@@ -75,3 +75,31 @@ def test_group_split_has_no_leak():
     bad.iloc[0] = "test" if bad.iloc[0] != "test" else "train"
     with pytest.raises(AssertionError):
         assert_no_leak(meta, bad)
+
+
+def test_despike_removes_single_point_spike_keeps_peak():
+    x, y = synthetic(noise=0.002)
+    y = y.copy()
+    y[100] += 50  # cosmic ray
+    yd, n = pp.despike(y)
+    assert n >= 1 and yd[100] < 5
+    i = int(np.argmin(np.abs(x - 405)))
+    assert yd[i] == pytest.approx(y[i], rel=0.05)
+
+
+def test_peak_features_fixed_length_and_bins():
+    from raman.features import PeakBinFeatures, BIN_EDGES
+    x, y = synthetic()
+    p = pp.preprocess(x, y)
+    f = PeakBinFeatures().fit_transform([p.intensity, p.intensity])
+    assert f.shape == (2, len(BIN_EDGES) - 1 + 9 + 1)
+    names = PeakBinFeatures().get_feature_names_out()
+    assert len(names) == f.shape[1]
+    assert f[0, list(names).index("bin_400-415")] == pytest.approx(1.0)
+
+
+def test_carbon_ignores_narrow_noise_bands():
+    x = np.linspace(1000, 3000, 2000)
+    y = pp.lorentzian(x, 1582, 3.0, 1.0)  # 3 cm^-1 wide: too narrow for a carbon band
+    ind = peaks.carbon_indicators(peaks.extract_peaks(x, y))
+    assert not ind["has_G"]

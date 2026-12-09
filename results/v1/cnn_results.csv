@@ -1,0 +1,3 @@
+setting,model,macro_f1,accuracy,macro_f1_targets_or_multisource,note
+theoretical_groupcv,cnn1d,0.1397,0.2250,0.0925,"run --cnn on 2026-12-09, 20 epochs, CPU"
+experimental_loso,cnn1d,0.0790,0.0529,0.2636,"run --cnn on 2026-12-09, 20 epochs, CPU (~70 min for 10 folds)"

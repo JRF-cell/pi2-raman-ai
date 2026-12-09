@@ -15,6 +15,8 @@ Status: **v0 pipeline (December 2026)**. It runs end to end on public data. The 
 pip install -r requirements.txt
 bash scripts/download_data.sh                   # ~25 MB of public CC BY 4.0 data into data/raw/
 PYTHONPATH=src python scripts/run_baselines.py  # about 40 s: tables in results/, figures in results/figures/
+python scripts/download_zenodo_extra.py         # more measured spectra (graphene, h-BN, MoS₂, WS₂, WSe₂)
+PYTHONPATH=src python scripts/run_experiments.py  # ~3 min: results/v1/ (add --cnn for the 1D CNN, slow on CPU)
 streamlit run app/streamlit_app.py              # web demonstrator (upload a CSV or pick an example)
 python -m pytest -q tests
 ```
@@ -25,6 +27,14 @@ python -m pytest -q tests
 |---|---|---|---|
 | theoretical | Materials Cloud, Li et al. 2024, doi:10.24435/materialscloud:bq-vp | 3,501 computed (DFPT) Raman stick spectra of 2D materials | CC BY 4.0 |
 | experimental | Zenodo 17311728, Kurtash et al. | Raman maps of CVD MoS₂ on SiO₂/Si, 532 nm, LabSpec6 `.l6m` files (553 on-flake spectra kept) | CC BY 4.0 |
+| experimental | Zenodo 21321257, 3597385, 20081556 | graphene (sensor, LIFT-printed, laser-grown on Ni-Au) | see each record |
+| experimental | Zenodo 7799200 | h-BN: WITec map (`.mat`, on-flake pixels with an E2g peak) and one spectrum | see record |
+| experimental | Zenodo 5866629 | MoS₂ monolayer flake and pyramid | see record |
+| experimental | Zenodo 21785768 | WS₂ (catalyst paper, Raman figure data) | see record |
+| experimental | Zenodo 22819683, 14844501, 17085707 | WSe₂ (strained flakes, powder, nanoflowers) | see record |
+
+Each measured record is one group: evaluation on measured spectra is leave-one-source-out.
+Not used yet: RRUFF (needs a manual download), C2DB (available on request, CC BY-NC).
 
 `data/inventory.csv` has one row per spectrum: stream, source, licence, material, label, family, group_id,
 shift range, laser and substrate. Raw files are not versioned. `scripts/download_data.sh` fetches them.
@@ -44,6 +54,8 @@ expected MoS₂ modes (E2g ≈ 384 cm⁻¹, A1g ≈ 405 cm⁻¹).
 | `split.py` | **Group** split (sample/source entry, never spectrum by spectrum), 70/15/15 split and leakage check |
 | `models.py` | Majority baseline, KNN, SVM, Random Forest, grouped cross-validation, metrics |
 | `library.py` | Cosine matching against all 3,501 computed spectra |
+| `features.py` | Peak features (binned peak heights + 3 strongest peaks), scikit-learn transformer |
+| `cnn.py` | Small 1D CNN with a scikit-learn interface (PyTorch, optional) |
 
 ## Repository layout
 
@@ -52,8 +64,8 @@ app/            Streamlit demonstrator
 data/           inventory.csv (raw/ and processed/ are not versioned)
 docs/           results notes
 examples/       example spectra for the app
-results/        tables and figures produced by scripts/run_baselines.py
-scripts/        download_data.sh, run_baselines.py
+results/        tables and figures (v0: run_baselines.py, v1/: run_experiments.py)
+scripts/        downloads, run_baselines.py, run_experiments.py, plot_frequency_offsets.py
 src/raman/      Python package
 tests/          pytest unit tests
 ```

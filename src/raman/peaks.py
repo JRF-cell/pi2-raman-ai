@@ -74,8 +74,11 @@ def extract_peaks(x, y, **kw) -> list[Peak]:
 CARBON_BANDS = {"D": (1300, 1400), "G": (1540, 1620), "2D": (2600, 2760)}
 
 
-def _band(peaks, lo, hi):
-    cands = [p for p in peaks if lo <= p.center <= hi]
+MIN_CARBON_FWHM = 8.0  # cm^-1: narrower 'bands' are noise or cosmic-ray residues
+
+
+def _band(peaks, lo, hi, min_fwhm=MIN_CARBON_FWHM, min_height=0.02):
+    cands = [p for p in peaks if lo <= p.center <= hi and p.fwhm >= min_fwhm and p.height >= min_height]
     return max(cands, key=lambda p: p.height) if cands else None
 
 

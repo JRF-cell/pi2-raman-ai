@@ -48,6 +48,23 @@ def validate(shift, intensity, min_points: int = 20):
     return x, y
 
 
+def despike(y, window: int = 5, threshold: float = 6.0):
+    """Remove cosmic-ray spikes: points far above a running median (robust z-score
+    on the first difference) are replaced by the median. Real Raman peaks are a few
+    points wide and are kept; single-point spikes are removed."""
+    from scipy.ndimage import median_filter
+    y = np.asarray(y, float)
+    med = median_filter(y, size=window, mode="nearest")
+    r = y - med
+    mad = np.median(np.abs(r - np.median(r))) * 1.4826 or 1e-12
+    spikes = r / mad > threshold
+    # a spike is narrow: its neighbours are not also far above the median
+    narrow = spikes & ~(np.roll(spikes, 1) & np.roll(spikes, -1))
+    out = y.copy()
+    out[narrow] = med[narrow]
+    return out, int(narrow.sum())
+
+
 def baseline_als(y, lam: float = 1e5, p: float = 0.01, n_iter: int = 10):
     """Asymmetric least squares baseline (Eilers & Boelens, 2005).
 
@@ -141,6 +158,7 @@ class PreprocessConfig:
     smooth_window: int = 11
     smooth_poly: int = 3
     norm: str = "max"
+    despike: bool = True
 
 
 @dataclass
@@ -151,12 +169,16 @@ class Processed:
     raw_x: np.ndarray
     raw_y: np.ndarray
     baseline: np.ndarray | None
+    n_spikes: int = 0
 
 
 def preprocess(shift, intensity, cfg: PreprocessConfig | None = None) -> Processed:
     """Full chain: validate -> baseline -> smooth -> clip negatives -> resample -> normalise."""
     cfg = cfg or PreprocessConfig()
     x, y = validate(shift, intensity)
+    n_spikes = 0
+    if cfg.despike:
+        y, n_spikes = despike(y)
     # ALS stiffness depends on the number of points per cm^-1: scale lam so the
     # baseline behaves the same for a 0.3 cm^-1 or a 2 cm^-1 grid (lam ~ step^-4).
     step = float(np.median(np.diff(x)))
@@ -169,4 +191,4 @@ def preprocess(shift, intensity, cfg: PreprocessConfig | None = None) -> Process
     if not covered.any():
         raise SpectrumError("spectrum does not overlap the common Raman-shift axis")
     yr = normalize(yr, cfg.norm)
-    return Processed(cfg.axis, yr, covered, x, y, base)
+    return Processed(cfg.axis, yr, covered, x, y, base, n_spikes)

@@ -1,0 +1,14 @@
+[
+ {
+  "svc__C": 1,
+  "svc__gamma": 0.01
+ },
+ {
+  "svc__C": 1,
+  "svc__gamma": "scale"
+ },
+ {
+  "svc__C": 10,
+  "svc__gamma": "scale"
+ }
+]

@@ -1,0 +1,194 @@
+{
+ "theoretical": [
+  {
+   "model": "svm",
+   "macro_f1": 0.3372954723028919,
+   "accuracy": 0.5370689655172414,
+   "macro_f1_targets": 0.28199177651023666
+  },
+  {
+   "model": "svm_tuned",
+   "macro_f1": 0.3166526546699698,
+   "accuracy": 0.5241379310344828,
+   "macro_f1_targets": 0.2596749219412288
+  },
+  {
+   "model": "knn",
+   "macro_f1": 0.3156855729477233,
+   "accuracy": 0.5344827586206896,
+   "macro_f1_targets": 0.2560744291839962
+  },
+  {
+   "model": "mlp",
+   "macro_f1": 0.28423048545787205,
+   "accuracy": 0.5387931034482759,
+   "macro_f1_targets": 0.21752511690367982
+  },
+  {
+   "model": "peaks+svm",
+   "macro_f1": 0.2318963332859394,
+   "accuracy": 0.5137931034482759,
+   "macro_f1_targets": 0.15928476464838578
+  },
+  {
+   "model": "random_forest",
+   "macro_f1": 0.22690952850630827,
+   "accuracy": 0.5594827586206896,
+   "macro_f1_targets": 0.14782608695652175
+  },
+  {
+   "model": "peaks+rf",
+   "macro_f1": 0.20203840116405505,
+   "accuracy": 0.5586206896551724,
+   "macro_f1_targets": 0.11600042571306939
+  },
+  {
+   "model": "majority",
+   "macro_f1": 0.0974025974025974,
+   "accuracy": 0.5172413793103449,
+   "macro_f1_targets": 0.0
+  }
+ ],
+ "experimental_loso": [
+  {
+   "model": "peaks+rf",
+   "macro_f1": 0.3078991596638655,
+   "accuracy": 0.3701923076923077,
+   "macro_f1_multisource_classes": 0.5925128025691936
+  },
+  {
+   "model": "svm",
+   "macro_f1": 0.26950349817489244,
+   "accuracy": 0.3798076923076923,
+   "macro_f1_multisource_classes": 0.47758639750591464
+  },
+  {
+   "model": "mlp",
+   "macro_f1": 0.13571532054883587,
+   "accuracy": 0.1971153846153846,
+   "macro_f1_multisource_classes": 0.41214583319203957
+  },
+  {
+   "model": "knn",
+   "macro_f1": 0.04279976804186991,
+   "accuracy": 0.05048076923076923,
+   "macro_f1_multisource_classes": 0.28237005160082085
+  },
+  {
+   "model": "random_forest",
+   "macro_f1": 0.017820443694274483,
+   "accuracy": 0.021634615384615384,
+   "macro_f1_multisource_classes": 0.1224588343232411
+  },
+  {
+   "model": "peaks+svm",
+   "macro_f1": 0.001937046004842615,
+   "accuracy": 0.004807692307692308,
+   "macro_f1_multisource_classes": 0.005208333333333333
+  },
+  {
+   "model": "majority",
+   "macro_f1": 0.0019138755980861242,
+   "accuracy": 0.004807692307692308,
+   "macro_f1_multisource_classes": 0.005108556832694763
+  }
+ ],
+ "shortcut_range_only": {
+  "range_only_macro_f1": 0.043002717391304346,
+  "range_only_accuracy": 0.057692307692307696
+ },
+ "mixed": [
+  {
+   "training": "measured_only",
+   "model": "knn",
+   "macro_f1": 0.04279976804186991,
+   "accuracy": 0.05048076923076923,
+   "macro_f1_multisource_classes": 0.28237005160082085
+  },
+  {
+   "training": "measured_only",
+   "model": "svm",
+   "macro_f1": 0.26950349817489244,
+   "accuracy": 0.3798076923076923,
+   "macro_f1_multisource_classes": 0.47758639750591464
+  },
+  {
+   "training": "measured_only",
+   "model": "random_forest",
+   "macro_f1": 0.017820443694274483,
+   "accuracy": 0.021634615384615384,
+   "macro_f1_multisource_classes": 0.1224588343232411
+  },
+  {
+   "training": "measured_only",
+   "model": "peaks+rf",
+   "macro_f1": 0.3078991596638655,
+   "accuracy": 0.3701923076923077,
+   "macro_f1_multisource_classes": 0.5925128025691936
+  },
+  {
+   "training": "computed_only",
+   "model": "knn",
+   "macro_f1": 0.5135238095238095,
+   "accuracy": 0.8317307692307693,
+   "macro_f1_multisource_classes": 0.5582222222222222
+  },
+  {
+   "training": "computed_only",
+   "model": "svm",
+   "macro_f1": 0.38824657737285845,
+   "accuracy": 0.4495192307692308,
+   "macro_f1_multisource_classes": 0.20399600399600396
+  },
+  {
+   "training": "computed_only",
+   "model": "random_forest",
+   "macro_f1": 0.0,
+   "accuracy": 0.0,
+   "macro_f1_multisource_classes": 0.0
+  },
+  {
+   "training": "computed_only",
+   "model": "peaks+rf",
+   "macro_f1": 0.2533037514100149,
+   "accuracy": 0.0889423076923077,
+   "macro_f1_multisource_classes": 0.32682106659088755
+  },
+  {
+   "training": "computed+measured",
+   "model": "knn",
+   "macro_f1": 0.5518655425850343,
+   "accuracy": 0.8557692307692307,
+   "macro_f1_multisource_classes": 0.6260061170952259
+  },
+  {
+   "training": "computed+measured",
+   "model": "svm",
+   "macro_f1": 0.4578515936061738,
+   "accuracy": 0.5432692307692307,
+   "macro_f1_multisource_classes": 0.3478622934234325
+  },
+  {
+   "training": "computed+measured",
+   "model": "random_forest",
+   "macro_f1": 0.010115157173980703,
+   "accuracy": 0.007211538461538462,
+   "macro_f1_multisource_classes": 0.020230314347961405
+  },
+  {
+   "training": "computed+measured",
+   "model": "peaks+rf",
+   "macro_f1": 0.2927693716288495,
+   "accuracy": 0.25,
+   "macro_f1_multisource_classes": 0.5642999380343037
+  }
+ ],
+ "multi_source_classes": [
+  "MoS2",
+  "WSe2",
+  "graphene"
+ ],
+ "best_theoretical": "svm",
+ "best_experimental": "peaks+rf",
+ "runtime_s": 133.3
+}

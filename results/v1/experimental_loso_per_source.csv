@@ -1,0 +1,11 @@
+label,source,spectra,accuracy,most_common_pred
+MoS2,zenodo_17311728,150,0.8266666666666667,MoS2
+MoS2,zenodo_5866629,2,0.5,WSe2
+WS2,zenodo_21785768,7,0.0,MoS2
+WSe2,zenodo_14844501,1,1.0,WSe2
+WSe2,zenodo_17085707,1,1.0,WSe2
+WSe2,zenodo_22819683,80,0.0375,MoS2
+graphene,zenodo_20081556,4,1.0,graphene
+graphene,zenodo_21321257,5,1.0,graphene
+graphene,zenodo_3597385,16,0.9375,graphene
+h-BN,zenodo_7799200,150,0.0,WSe2
