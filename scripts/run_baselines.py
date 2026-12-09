@@ -117,8 +117,8 @@ for name, m in baseline_models(SEED).items():
     rows.append({"model": name, "n_spectra": len(pe), "groups": me.group_id.nunique(),
                  "pred_MoS2": float(np.mean(pe == "MoS2")), "pred_family_TMD": float(np.mean(fam == "TMD")),
                  "most_common_prediction": pd.Series(pe).value_counts().index[0]})
-    if name == "random_forest":
-        rf = m
+    if name == "knn":  # best transfer to measured spectra in this run -> used by the app
+        app_model = m
 transfer = pd.DataFrame(rows)
 transfer.to_csv(RES / "transfer_theo_to_exp.csv", index=False)
 log("transfer theoretical -> experimental MoS2:\n" + transfer.to_string(index=False))
@@ -219,7 +219,7 @@ pd.DataFrame(cmp_rows).to_csv(RES / "computed_vs_measured_modes.csv", index=Fals
 import joblib  # noqa: E402
 
 (ROOT / "models").mkdir(exist_ok=True)
-joblib.dump(rf, ROOT / "models" / "rf_theoretical.joblib", compress=3)
+joblib.dump(app_model, ROOT / "models" / "app_model.joblib", compress=3)
 exdir = ROOT / "examples"
 exdir.mkdir(exist_ok=True)
 for s in [exp[0], exp[-1]]:

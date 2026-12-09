@@ -2,7 +2,7 @@
 
 Run from the repository root:
     streamlit run app/streamlit_app.py
-Needs data/raw (bash scripts/download_data.sh) and models/rf_theoretical.joblib
+Needs data/raw (bash scripts/download_data.sh) and models/app_model.joblib
 (created by scripts/run_baselines.py).
 """
 import sys
@@ -35,7 +35,7 @@ def load_library():
 
 @st.cache_resource
 def load_model():
-    f = ROOT / "models" / "rf_theoretical.joblib"
+    f = ROOT / "models" / "app_model.joblib"
     return joblib.load(f) if f.exists() else None
 
 
