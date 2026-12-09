@@ -17,6 +17,7 @@ bash scripts/download_data.sh                   # ~25 MB of public CC BY 4.0 dat
 PYTHONPATH=src python scripts/run_baselines.py  # about 40 s: tables in results/, figures in results/figures/
 python scripts/download_zenodo_extra.py         # more measured spectra (graphene, h-BN, MoS₂, WS₂, WSe₂)
 PYTHONPATH=src python scripts/run_experiments.py  # ~3 min: results/v1/ (add --cnn for the 1D CNN, slow on CPU)
+PYTHONPATH=src python scripts/run_focus.py        # ~2 min: per-spectrum, TMD-only, per-class precision/recall
 streamlit run app/streamlit_app.py              # web demonstrator (upload a CSV or pick an example)
 python -m pytest -q tests
 ```
@@ -25,7 +26,7 @@ python -m pytest -q tests
 
 | Stream | Source | Content | Licence |
 |---|---|---|---|
-| theoretical | Materials Cloud, Li et al. 2024, doi:10.24435/materialscloud:bq-vp | 3,501 computed (DFPT) Raman stick spectra of 2D materials | CC BY 4.0 |
+| theoretical | Materials Cloud, Li et al. 2024, doi:10.24435/materialscloud:bq-vp | 3,501 computed Raman stick spectra of 2D materials (FHI-aims, all-electron; geometry PBE + TS-vdW; polarizability by DFPT-LDA; harmonic, non-resonant; paper: Li et al., Sci. Data 2025, doi:10.1038/s41597-025-04593-w) | CC BY 4.0 |
 | experimental | Zenodo 17311728, Kurtash et al. | Raman maps of CVD MoS₂ on SiO₂/Si, 532 nm, LabSpec6 `.l6m` files (553 on-flake spectra kept) | CC BY 4.0 |
 | experimental | Zenodo 21321257, 3597385, 20081556 | graphene (sensor, LIFT-printed, laser-grown on Ni-Au) | see each record |
 | experimental | Zenodo 7799200 | h-BN: WITec map (`.mat`, on-flake pixels with an E2g peak) and one spectrum | see record |

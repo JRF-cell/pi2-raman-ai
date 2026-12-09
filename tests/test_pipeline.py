@@ -103,3 +103,11 @@ def test_carbon_ignores_narrow_noise_bands():
     y = pp.lorentzian(x, 1582, 3.0, 1.0)  # 3 cm^-1 wide: too narrow for a carbon band
     ind = peaks.carbon_indicators(peaks.extract_peaks(x, y))
     assert not ind["has_G"]
+
+
+def test_extract_peaks_merges_duplicate_fits():
+    x = np.linspace(300, 500, 600)
+    y = pp.lorentzian(x, 404, 5.0, 1.0) + pp.lorentzian(x, 406, 5.0, 0.6)  # shoulder: two detections, one band
+    ps = peaks.extract_peaks(x, y, min_distance_cm=1.0)
+    centers = [p.center for p in ps]
+    assert all(b - a >= 2.0 for a, b in zip(centers, centers[1:]))

@@ -1,0 +1,18 @@
+setting,class,precision,recall,f1,n
+"computed: SVM, group CV",MoS2,0.034482758620689655,0.0125,0.01834862385321101,80
+"computed: SVM, group CV",MoSe2,0.5740740740740741,0.3875,0.4626865671641791,80
+"computed: SVM, group CV",WS2,0.06382978723404255,0.0375,0.047244094488188976,80
+"computed: SVM, group CV",WSe2,0.4166666666666667,0.4375,0.4268292682926829,80
+"computed: SVM, group CV",graphene,0.6712328767123288,0.8166666666666667,0.7368421052631579,120
+"computed: SVM, group CV",h-BN,0.0,0.0,0.0,120
+"computed: SVM, group CV",other,0.5986842105263158,0.7583333333333333,0.6691176470588235,600
+"measured: Peak features + RF, measured only, leave-one-source-out",MoS2,0.6097560975609756,0.8223684210526315,0.7002801120448179,152
+"measured: Peak features + RF, measured only, leave-one-source-out",WS2,0.0,0.0,0.0,7
+"measured: Peak features + RF, measured only, leave-one-source-out",WSe2,0.028901734104046242,0.06097560975609756,0.0392156862745098,82
+"measured: Peak features + RF, measured only, leave-one-source-out",graphene,0.6857142857142857,0.96,0.8,25
+"measured: Peak features + RF, measured only, leave-one-source-out",h-BN,0.0,0.0,0.0,150
+"measured: KNN, computed + measured, leave-one-source-out",MoS2,1.0,0.993421052631579,0.9966996699669967,152
+"measured: KNN, computed + measured, leave-one-source-out",WS2,1.0,1.0,1.0,7
+"measured: KNN, computed + measured, leave-one-source-out",WSe2,1.0,0.5853658536585366,0.7384615384615385,82
+"measured: KNN, computed + measured, leave-one-source-out",graphene,0.5,0.08,0.13793103448275862,25
+"measured: KNN, computed + measured, leave-one-source-out",h-BN,0.9932885906040269,0.9866666666666667,0.9899665551839465,150

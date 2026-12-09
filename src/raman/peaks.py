@@ -64,10 +64,20 @@ def fit_peak(x, y, i, window_cm: float = 30.0) -> Peak:
     return Peak(float(c), float(abs(w)), float(h), float(area), bool(ok))
 
 
-def extract_peaks(x, y, **kw) -> list[Peak]:
+def extract_peaks(x, y, merge_cm: float = 2.0, **kw) -> list[Peak]:
+    """Detect then fit peaks. Two detections whose fits converge to (almost) the same
+    centre (< merge_cm apart) describe one band: keep the better fit, then the higher one."""
     idx = detect_peaks(x, y, **kw)
-    peaks = [fit_peak(x, y, i) for i in idx]
-    return sorted(peaks, key=lambda p: p.center)
+    peaks = sorted((fit_peak(x, y, i) for i in idx), key=lambda p: p.center)
+    out: list[Peak] = []
+    for p in peaks:
+        if out and abs(p.center - out[-1].center) < merge_cm:
+            q = out[-1]
+            if (p.fit_ok, p.height) > (q.fit_ok, q.height):
+                out[-1] = p
+            continue
+        out.append(p)
+    return out
 
 
 # ---------------------------------------------------------------- carbon

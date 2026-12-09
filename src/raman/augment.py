@@ -18,7 +18,7 @@ SI_PEAK = 520.7  # first-order silicon peak (substrate artefact)
 @dataclass
 class AugmentConfig:
     fwhm_range: tuple = (4.0, 16.0)          # cm^-1, line width
-    freq_scale_range: tuple = (0.99, 1.06)   # computed (PBE-type) frequencies are often a few % low
+    freq_scale_range: tuple = (0.99, 1.06)   # computed (Materials Cloud) frequencies are 2-9 % low
     shift_range: tuple = (-6.0, 6.0)         # cm^-1, calibration offset
     noise_range: tuple = (0.005, 0.05)       # Gaussian noise std, relative to max
     baseline_range: tuple = (0.0, 0.6)       # amplitude of a smooth background, relative to max

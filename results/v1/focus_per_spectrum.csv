@@ -1,0 +1,51 @@
+true,source,sample_id,training,model,predicted,confidence
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,measured only,KNN,WSe2,0.6
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,measured only,SVM,MoS2,0.78
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,measured only,Random Forest,WSe2,0.63
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,measured only,Peak features + RF,MoS2,0.51
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,measured only,MLP,WSe2,0.97
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,computed + measured,KNN,MoS2,0.6
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,computed + measured,SVM,other,0.72
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,computed + measured,Random Forest,other,0.39
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,computed + measured,Peak features + RF,other,0.38
+MoS2,zenodo_17311728,zen_chip3_p1_gs0-map1-cor_54,computed + measured,MLP,MoS2,0.8
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,measured only,KNN,WSe2,1.0
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,measured only,SVM,WSe2,0.79
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,measured only,Random Forest,WSe2,0.51
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,measured only,Peak features + RF,WSe2,0.47
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,measured only,MLP,WSe2,0.99
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,computed + measured,KNN,WSe2,0.6
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,computed + measured,SVM,WSe2,0.88
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,computed + measured,Random Forest,WSe2,0.43
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,computed + measured,Peak features + RF,other,0.49
+WSe2,zenodo_14844501,zen_14844501_VZ2_017_021_VSCHT_D_0039_v1,computed + measured,MLP,WSe2,0.98
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,measured only,KNN,graphene,0.6
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,measured only,SVM,MoS2,0.46
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,measured only,Random Forest,h-BN,0.29
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,measured only,Peak features + RF,graphene,0.58
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,measured only,MLP,WSe2,0.83
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,computed + measured,KNN,other,0.4
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,computed + measured,SVM,WS2,0.36
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,computed + measured,Random Forest,h-BN,0.36
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,computed + measured,Peak features + RF,other,0.41
+graphene,zenodo_21321257,zen_21321257_Figure_3_data_Raman_spectra_0V0A_spatial_average_size_8_from,computed + measured,MLP,other,0.46
+h-BN,zenodo_7799200,zen_7799200_map_px902,measured only,KNN,graphene,1.0
+h-BN,zenodo_7799200,zen_7799200_map_px902,measured only,SVM,graphene,0.66
+h-BN,zenodo_7799200,zen_7799200_map_px902,measured only,Random Forest,graphene,0.8
+h-BN,zenodo_7799200,zen_7799200_map_px902,measured only,Peak features + RF,graphene,0.7
+h-BN,zenodo_7799200,zen_7799200_map_px902,measured only,MLP,graphene,0.87
+h-BN,zenodo_7799200,zen_7799200_map_px902,computed + measured,KNN,h-BN,0.6
+h-BN,zenodo_7799200,zen_7799200_map_px902,computed + measured,SVM,h-BN,0.51
+h-BN,zenodo_7799200,zen_7799200_map_px902,computed + measured,Random Forest,graphene,0.62
+h-BN,zenodo_7799200,zen_7799200_map_px902,computed + measured,Peak features + RF,h-BN,0.4
+h-BN,zenodo_7799200,zen_7799200_map_px902,computed + measured,MLP,h-BN,0.86
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,measured only,KNN,WSe2,1.0
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,measured only,SVM,WSe2,0.41
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,measured only,Random Forest,WSe2,0.74
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,measured only,Peak features + RF,MoS2,0.47
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,measured only,MLP,WSe2,0.99
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,computed + measured,KNN,WS2,0.8
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,computed + measured,SVM,other,0.44
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,computed + measured,Random Forest,other,0.24
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,computed + measured,Peak features + RF,other,0.57
+WS2,zenodo_21785768,zen_21785768_Fig_10_2_Rh_Spent,computed + measured,MLP,other,0.93
