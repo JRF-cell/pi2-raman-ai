@@ -135,7 +135,10 @@ def mos2_indicators(peaks: list[Peak], min_height: float = 0.05) -> dict:
     """E2g/A1g positions and their spacing, with a layer-number hint, for MoS2 spectra.
 
     A *hint*, not a layer count: strain, doping and the substrate shift both modes by
-    1-2 cm^-1, so a borderline spacing needs an optical contrast or AFM check.
+    1-2 cm^-1, so a borderline spacing needs an optical contrast or AFM check. The thresholds
+    hold for naturally stacked (2H) layers: a twisted bilayer couples more weakly and can give
+    a spacing between the monolayer and bilayer values (Zenodo 17311728 has 1L, 2H-2L and
+    twisted 2L regions).
     """
     e, a = (_band(peaks, *MOS2_BANDS[k], min_fwhm=0.0, min_height=min_height) for k in ("E2g", "A1g"))
     out = {
