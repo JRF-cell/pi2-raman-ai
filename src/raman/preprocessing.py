@@ -16,6 +16,9 @@ from scipy.sparse.linalg import spsolve
 # h-BN (~1366), carbon D/G (~1350/1580) and 2D (~2700).
 DEFAULT_AXIS = np.arange(100.0, 3200.0 + 1e-9, 2.0)
 
+# np.trapezoid exists from NumPy 2.0; np.trapz is its name in NumPy 1.x (requirements allow >=1.26).
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
 
 class SpectrumError(ValueError):
     """Raised when an input spectrum cannot be used."""
@@ -102,7 +105,7 @@ def normalize(y, method: str = "max"):
         m = np.max(np.abs(y))
         return y / m if m > 0 else y
     if method == "area":
-        a = np.trapezoid(np.abs(y))
+        a = _trapezoid(np.abs(y))
         return y / a if a > 0 else y
     if method == "snv":
         s = y.std()

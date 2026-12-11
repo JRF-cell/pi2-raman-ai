@@ -42,6 +42,20 @@ def test_preprocess_keeps_peak_positions():
     assert p.intensity.max() == pytest.approx(1.0)
 
 
+@pytest.mark.parametrize("method", ["max", "area", "snv"])
+def test_normalize_methods(method):
+    y = pp.lorentzian(np.linspace(300, 500, 401), 400, 8.0, 3.0) + 0.1
+    z = pp.normalize(y, method)
+    if method == "max":
+        assert z.max() == pytest.approx(1.0)
+    elif method == "area":
+        assert pp._trapezoid(np.abs(z)) == pytest.approx(1.0)
+    else:
+        assert z.mean() == pytest.approx(0.0, abs=1e-12) and z.std() == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        pp.normalize(y, "unknown")
+
+
 def test_lorentzian_fit_recovers_fwhm():
     x = np.linspace(300, 500, 2001)
     y = pp.lorentzian(x, 400, 8.0, 2.0)
