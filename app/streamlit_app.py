@@ -30,7 +30,8 @@ st.caption("Prototype. Predictions come from models trained on computed spectra;
 
 @st.cache_resource
 def load_library():
-    return Library(io.load_materialscloud())
+    """None when the Materials Cloud data is not downloaded (data/raw is not versioned)."""
+    return Library(io.load_materialscloud()) if io.MC_DIR.is_dir() else None
 
 
 @st.cache_resource
@@ -90,7 +91,17 @@ else:
     st.bar_chart(pd.Series(proba[order], index=model.classes_[order]))
 
 st.subheader("Closest computed spectra (Materials Cloud library, 3,501 materials)")
-st.dataframe(load_library().match(p.intensity, cov, top=5).round(3), hide_index=True)
+library = load_library()
+if library is None:
+    st.warning("Materials Cloud data not found: run `bash scripts/download_data.sh` first.")
+else:
+    st.dataframe(library.match(p.intensity, cov, top=5).round(3), hide_index=True)
+
+mos2 = peaks.mos2_indicators(pk)
+if mos2["has_E2g"] and mos2["has_A1g"]:
+    st.subheader("MoS2 layer indicator")
+    st.write(mos2["comment"])
+    st.json({k: (round(v, 2) if isinstance(v, float) else v) for k, v in mos2.items() if k != "comment"})
 
 ind = peaks.carbon_indicators(pk, laser)
 if ind["has_G"]:

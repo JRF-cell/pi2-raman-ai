@@ -130,6 +130,43 @@ def carbon_indicators(peaks: list[Peak], laser_nm: float | None = None) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- MoS2
+MOS2_BANDS = {"E2g": (375.0, 392.0), "A1g": (397.0, 412.0)}
+# Spacing A1g - E2g (cm^-1) grows with the number of layers: ~18-19 for a monolayer, ~21-22 for
+# a bilayer, ~25 for bulk (Lee et al., ACS Nano 4, 2695, 2010). Upper bounds of each hint below.
+MOS2_DELTA_MONOLAYER = 20.5
+MOS2_DELTA_BILAYER = 22.5
+
+
+def mos2_indicators(peaks: list[Peak], min_height: float = 0.05) -> dict:
+    """E2g/A1g positions and their spacing, with a layer-number hint, for MoS2 spectra.
+
+    A *hint*, not a layer count: strain, doping and the substrate shift both modes by
+    1-2 cm^-1, so a borderline spacing needs an optical contrast or AFM check. The thresholds
+    hold for naturally stacked (2H) layers: a twisted bilayer couples more weakly and can give
+    a spacing between the monolayer and bilayer values (Zenodo 17311728 has 1L, 2H-2L and
+    twisted 2L regions).
+    """
+    e, a = (_band(peaks, *MOS2_BANDS[k], min_fwhm=0.0, min_height=min_height) for k in ("E2g", "A1g"))
+    out = {
+        "has_E2g": e is not None, "has_A1g": a is not None,
+        "E2g_pos": e.center if e else np.nan, "A1g_pos": a.center if a else np.nan,
+        "E2g_fwhm": e.fwhm if e else np.nan, "A1g_fwhm": a.fwhm if a else np.nan,
+        "delta": (a.center - e.center) if (e and a) else np.nan,
+        "IA1g_IE2g": (a.height / e.height) if (e and a) else np.nan,
+    }
+    if e is None or a is None:
+        out["comment"] = "E2g and A1g not both found: not a MoS2 spectrum or out of range."
+        return out
+    d = out["delta"]
+    hint = ("monolayer-like" if d <= MOS2_DELTA_MONOLAYER
+            else "bilayer-like" if d <= MOS2_DELTA_BILAYER else "few-layer/bulk-like")
+    out["layers_hint"] = hint
+    out["comment"] = (f"A1g - E2g = {d:.1f} cm-1: {hint} "
+                      "(strain, doping and substrate shift the modes; confirm with contrast or AFM).")
+    return out
+
+
 # ---------------------------------------------------------------- features
 def peak_feature_vector(peaks: list[Peak], n: int = 6) -> np.ndarray:
     """Fixed-length vector from the n strongest peaks: (center, fwhm, rel_height) each,

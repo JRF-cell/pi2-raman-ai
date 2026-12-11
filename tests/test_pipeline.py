@@ -42,6 +42,20 @@ def test_preprocess_keeps_peak_positions():
     assert p.intensity.max() == pytest.approx(1.0)
 
 
+@pytest.mark.parametrize("method", ["max", "area", "snv"])
+def test_normalize_methods(method):
+    y = pp.lorentzian(np.linspace(300, 500, 401), 400, 8.0, 3.0) + 0.1
+    z = pp.normalize(y, method)
+    if method == "max":
+        assert z.max() == pytest.approx(1.0)
+    elif method == "area":
+        assert pp._trapezoid(np.abs(z)) == pytest.approx(1.0)
+    else:
+        assert z.mean() == pytest.approx(0.0, abs=1e-12) and z.std() == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        pp.normalize(y, "unknown")
+
+
 def test_lorentzian_fit_recovers_fwhm():
     x = np.linspace(300, 500, 2001)
     y = pp.lorentzian(x, 400, 8.0, 2.0)
@@ -96,6 +110,25 @@ def test_peak_features_fixed_length_and_bins():
     names = PeakBinFeatures().get_feature_names_out()
     assert len(names) == f.shape[1]
     assert f[0, list(names).index("bin_400-415")] == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("e2g, a1g, hint", [(385.0, 404.0, "monolayer-like"),
+                                             (383.5, 405.5, "bilayer-like"),
+                                             (382.5, 407.5, "few-layer/bulk-like")])
+def test_mos2_layer_hint_from_mode_spacing(e2g, a1g, hint):
+    x, y = synthetic(centers=(e2g, a1g), fwhm=4.0, noise=0.002)
+    p = pp.preprocess(x, y)
+    ind = peaks.mos2_indicators(peaks.extract_peaks(p.axis[p.covered], p.intensity[p.covered]))
+    assert ind["delta"] == pytest.approx(a1g - e2g, abs=0.5)
+    assert ind["layers_hint"] == hint
+
+
+def test_mos2_indicators_need_both_modes():
+    x, y = synthetic(centers=(520.0,), noise=0.002)  # silicon peak only
+    p = pp.preprocess(x, y)
+    ind = peaks.mos2_indicators(peaks.extract_peaks(p.axis[p.covered], p.intensity[p.covered]))
+    assert not (ind["has_E2g"] and ind["has_A1g"]) and np.isnan(ind["delta"])
+    assert "layers_hint" not in ind
 
 
 def test_carbon_ignores_narrow_noise_bands():

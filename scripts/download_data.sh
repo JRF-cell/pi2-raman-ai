@@ -14,7 +14,7 @@ unzip -q -o "$MC/data.zip" -d "$MC/extracted"
 
 ZEN=data/raw/zenodo_17311728
 mkdir -p "$ZEN"
-echo "Zenodo 17311728: Kurtash et al., MoS2 bilayer memtransistors (Raman maps, 532 nm)"
+echo "Zenodo 17311728: Kurtash et al., MoS2 memtransistors: 1L, 2H bilayer and twisted bilayer regions (Raman maps, 532 nm)"
 curl -fSL -o "$ZEN/Dataset.zip" "https://zenodo.org/api/records/17311728/files/Dataset.zip/content"
 unzip -q -o "$ZEN/Dataset.zip" -d "$ZEN/extracted"
 echo "Done."
