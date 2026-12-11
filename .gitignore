@@ -227,3 +227,4 @@ data/processed/*
 .DS_Store
 models/*.joblib
 .claude/
+data/demo/

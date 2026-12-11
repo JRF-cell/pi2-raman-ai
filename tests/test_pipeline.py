@@ -111,3 +111,13 @@ def test_extract_peaks_merges_duplicate_fits():
     ps = peaks.extract_peaks(x, y, min_distance_cm=1.0)
     centers = [p.center for p in ps]
     assert all(b - a >= 2.0 for a, b in zip(centers, centers[1:]))
+
+
+def test_layers_hint_three_levels():
+    x = np.linspace(1000, 3000, 4000)
+    def hint(w2, h2):
+        y = pp.lorentzian(x, 1585, 15, 1.0) + pp.lorentzian(x, 2690, w2, h2)
+        return peaks.carbon_indicators(peaks.extract_peaks(x, y))["layers_hint"]
+    assert hint(30, 2.5).startswith("monolayer")
+    assert hint(46, 2.2).startswith("ambiguous")
+    assert hint(70, 0.5).startswith("multilayer")

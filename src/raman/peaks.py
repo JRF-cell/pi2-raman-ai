@@ -118,8 +118,15 @@ def carbon_indicators(peaks: list[Peak], laser_nm: float | None = None) -> dict:
         out["comment"] = (f"I(D)/I(G) = {r:.2f}: {level} disorder signal "
                           "(depends on laser wavelength; check G width to tell stage 1 from stage 2).")
     if d2 is not None and g is not None and not np.isnan(out["I2D_IG"]):
-        out["layers_hint"] = ("monolayer-like (sharp, intense 2D)"
-                              if out["I2D_IG"] > 1.5 and d2.fwhm < 40 else "multilayer/graphite-like")
+        # Exfoliated monolayer: single sharp 2D (FWHM ~25-35) with I(2D)/I(G) > ~2. CVD/transferred
+        # monolayers are often broader; bilayers/few layers have broader, weaker 2D. A hint, not a count.
+        r2, w2 = out["I2D_IG"], d2.fwhm
+        if r2 > 1.5 and w2 < 40:
+            out["layers_hint"] = "monolayer-like (sharp, intense 2D)"
+        elif r2 > 1.0 and w2 < 55:
+            out["layers_hint"] = "ambiguous: broadened monolayer or few layers (check 2D line shape)"
+        else:
+            out["layers_hint"] = "multilayer/graphite-like"
     return out
 
 

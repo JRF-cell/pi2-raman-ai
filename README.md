@@ -18,6 +18,7 @@ PYTHONPATH=src python scripts/run_baselines.py  # about 40 s: tables in results/
 python scripts/download_zenodo_extra.py         # more measured spectra (graphene, h-BN, MoS₂, WS₂, WSe₂)
 PYTHONPATH=src python scripts/run_experiments.py  # ~3 min: results/v1/ (add --cnn for the 1D CNN, slow on CPU)
 PYTHONPATH=src python scripts/run_focus.py        # ~2 min: per-spectrum, TMD-only, per-class precision/recall
+bash scripts/make_demo_set.sh                   # copies 7 real spectra to data/demo/ for a live demo
 streamlit run app/streamlit_app.py              # web demonstrator (upload a CSV or pick an example)
 python -m pytest -q tests
 ```
