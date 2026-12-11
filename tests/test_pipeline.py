@@ -112,6 +112,25 @@ def test_peak_features_fixed_length_and_bins():
     assert f[0, list(names).index("bin_400-415")] == pytest.approx(1.0)
 
 
+@pytest.mark.parametrize("e2g, a1g, hint", [(385.0, 404.0, "monolayer-like"),
+                                             (383.5, 405.5, "bilayer-like"),
+                                             (382.5, 407.5, "few-layer/bulk-like")])
+def test_mos2_layer_hint_from_mode_spacing(e2g, a1g, hint):
+    x, y = synthetic(centers=(e2g, a1g), fwhm=4.0, noise=0.002)
+    p = pp.preprocess(x, y)
+    ind = peaks.mos2_indicators(peaks.extract_peaks(p.axis[p.covered], p.intensity[p.covered]))
+    assert ind["delta"] == pytest.approx(a1g - e2g, abs=0.5)
+    assert ind["layers_hint"] == hint
+
+
+def test_mos2_indicators_need_both_modes():
+    x, y = synthetic(centers=(520.0,), noise=0.002)  # silicon peak only
+    p = pp.preprocess(x, y)
+    ind = peaks.mos2_indicators(peaks.extract_peaks(p.axis[p.covered], p.intensity[p.covered]))
+    assert not (ind["has_E2g"] and ind["has_A1g"]) and np.isnan(ind["delta"])
+    assert "layers_hint" not in ind
+
+
 def test_carbon_ignores_narrow_noise_bands():
     x = np.linspace(1000, 3000, 2000)
     y = pp.lorentzian(x, 1582, 3.0, 1.0)  # 3 cm^-1 wide: too narrow for a carbon band

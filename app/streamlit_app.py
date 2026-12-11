@@ -97,6 +97,12 @@ if library is None:
 else:
     st.dataframe(library.match(p.intensity, cov, top=5).round(3), hide_index=True)
 
+mos2 = peaks.mos2_indicators(pk)
+if mos2["has_E2g"] and mos2["has_A1g"]:
+    st.subheader("MoS2 layer indicator")
+    st.write(mos2["comment"])
+    st.json({k: (round(v, 2) if isinstance(v, float) else v) for k, v in mos2.items() if k != "comment"})
+
 ind = peaks.carbon_indicators(pk, laser)
 if ind["has_G"]:
     st.subheader("Carbon disorder indicators")
